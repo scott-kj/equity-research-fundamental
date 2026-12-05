@@ -6,6 +6,42 @@ Start with the business, work from verified financial evidence, and assess what 
 
 It supports a new research report, an earnings-driven update, or a focused question. This repository contains the instructions and reference guides; Codex performs the research using the tools and data available in your session.
 
+## See sample outputs
+
+Explore a complete, linked example for **Example Manufacturing (DEMO)**. The company, financial history, peers, quote, and assumptions are fictional. Ten annual observations and eight quarters illustrate the output format; they are not verified company research.
+
+| Sample | What to look for |
+| --- | --- |
+| [Research report](examples/DEMO/DEMO_research_20261205.md) | Nine sections connecting business quality, financial evidence, valuation, and risks |
+| [HTML dashboard](examples/DEMO/DEMO_dashboard_20261205.html) | The report's figures and conclusions presented through KPIs and 19 chart slots |
+| [Financial data](examples/DEMO/DEMO_data_20261205.md) | The inputs, periods, definitions, and assumptions behind the report |
+| [Sample reading guide](examples/DEMO/README.md) | How to open the dashboard and follow the example |
+
+GitHub displays HTML source without running the dashboard. [Download the main-branch ZIP](https://github.com/scott-kj/equity-research/archive/refs/heads/main.zip), extract it, and open `examples/DEMO/DEMO_dashboard_20261205.html` in a browser. Alternatively, clone the current examples:
+
+```bash
+git clone --branch main --depth 1 https://github.com/scott-kj/equity-research.git equity-research-examples
+```
+
+Keep the example files together so their relative links work. The dashboard needs network access for its chart libraries and fonts. These samples were added on `main` after the original `v1.0.0` release; that release tag remains unchanged.
+
+## What the skill does
+
+The skill gives Codex a repeatable research method and rules for handling evidence. It is an instruction package rather than a data service or an automatic stock screener. You supply the question and available sources; Codex resolves the company, retrieves or reads evidence, performs the analysis, and creates the requested files.
+
+Its central questions are practical: What makes the business durable? Do accounting earnings become cash? How much reinvestment is necessary? What assumptions support the value estimate? What could cause permanent capital loss? Business quality and attractiveness at today's price are assessed separately.
+
+Four references divide the work:
+
+| Reference | Responsibility |
+| --- | --- |
+| [Conventions](references/conventions.md) | Preserve dates, sources, currencies, units, file history, and consistent definitions |
+| [Data sourcing](references/data-sourcing.md) | Collect and reconcile statements, market inputs, peers, estimates, and events |
+| [Analysis](references/analyst.md) | Interpret evidence, assess the business, model value, and explain contrary evidence |
+| [Dashboard](references/dashboard-generator.md) | Present the completed analysis faithfully and check chart/data consistency |
+
+See the [skill guide](docs/skill-guide.md) for what each report section means, how to inspect the outputs, and where judgment remains necessary.
+
 ## Quick start
 
 Install the complete repository as a skill folder, then ask Codex:
@@ -75,7 +111,7 @@ FULL outputs normally use `{TICKER}/{TICKER}_{TYPE}_{YYYYMMDD}.{ext}`. UPDATE ou
 
 The dashboard has 19 analytical chart slots, KPIs, catalysts, risks, and valuation scenarios. Unsupported slots show an explanation or a justified sector substitute. Its single HTML file loads Chart.js, an annotation plugin, and fonts from external services, so it requires network access by default.
 
-Current research needs access to filings, investor relations, market data, and other relevant sources. Valuation arithmetic needs a calculator or code execution. Browser access supports dashboard rendering checks. The skill includes no paid data subscription, API credentials, bundled dataset, executable application, or prebuilt dashboard.
+Current research needs access to filings, investor relations, market data, and other relevant sources. Valuation arithmetic needs a calculator or code execution. Browser access supports dashboard rendering checks. The skill includes no paid data subscription, API credentials, or executable research application. The included sample dataset and dashboard demonstrate the output; they do not supply real company data or replace a new research pass.
 
 ## Repository map
 
@@ -87,6 +123,8 @@ Current research needs access to filings, investor relations, market data, and o
 | [references/analyst.md](references/analyst.md) | Report structure, valuation discipline, sector treatment, updates |
 | [references/dashboard-generator.md](references/dashboard-generator.md) | Dashboard specification and verification |
 | [agents/openai.yaml](agents/openai.yaml) | Codex display metadata |
+| [docs/skill-guide.md](docs/skill-guide.md) | How the skill works and how to read its outputs |
+| [examples/DEMO/README.md](examples/DEMO/README.md) | Linked sample report, data, and dashboard |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |
 
 ## Scope

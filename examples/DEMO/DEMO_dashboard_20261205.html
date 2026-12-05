@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fictional sample output from the Equity Research skill. Example Manufacturing is not a real security; all financial inputs are synthetic.">
+  <title>DEMO · Equity Research sample dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#fff;--secondary:#9bcec1;--accent:#ffb6a6;--bg:#fff;--card-bg:#fff;--card-alt:#f8f9fa;--border:#e8e8e8;--text:#2d3748;--text-secondary:#526171;--text-muted:#607080;--buy:#48bb78;--sell:#fc8181;--neutral:#f6ad55;--teal:#237b6a;--blue:#466b9c;--ink:#182638;--radius:14px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:115px}body{margin:0;background:var(--bg);font-family:Prompt,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.65;color:var(--text)}a{color:#246b5c;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#154639}button,summary{cursor:pointer}button,a,summary{touch-action:manipulation}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #286fbc;outline-offset:4px;border-radius:4px}button{font:inherit}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.25}h2{font-size:1.65rem;letter-spacing:-.025em}h3{font-size:1.03rem}p{margin-bottom:1rem}.skip-link{position:absolute;top:-60px;left:16px;z-index:50;background:white;padding:12px}.skip-link:focus{top:8px}.wrap{max-width:1320px;margin:auto;padding:0 30px}.sample-bar{position:sticky;top:0;z-index:20;background:#fff4dd;border-bottom:1px solid #edddba;color:#704b17;font-size:.76rem;font-weight:600;letter-spacing:.055em;padding:9px 16px;text-align:center}.sample-bar span{font-weight:400;letter-spacing:0;margin-left:10px}.dashboard-header{background:linear-gradient(135deg,#2d3748 0%,#1a2535 50%,#0f1623 100%);color:white;padding:54px 0 40px}.header-top{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px}.eyebrow{font-size:.76rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#b0d9cf}.header-actions{display:flex;flex-wrap:wrap;gap:10px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:1px solid #718092;border-radius:8px;color:white;text-decoration:none;background:transparent;font-size:.8rem}.button:hover{background:#ffffff14;color:white}.button.primary{background:#c6e6dc;color:#173e34;border-color:#c6e6dc}.company-row{display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:start}h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.04em;margin:7px 0 16px}.intro{color:#c5cfda;max-width:640px;font-size:.94rem}.ticker{display:inline-block;border:1px solid #5c7186;border-radius:6px;font-size:.72rem;padding:2px 9px;margin-right:7px;letter-spacing:.1em}.tagline{color:#c1cbd5;font-size:.76rem}.rating{display:inline-block;background:#f7dfa9;color:#47320d;font-size:.69rem;font-weight:600;letter-spacing:.06em;padding:6px 11px;border-radius:5px;margin-top:3px}.hero-numbers{display:grid;grid-template-columns:1fr 1fr;gap:24px 34px}.hero-number{border-top:1px solid #536071;padding-top:14px}.hero-number small{display:block;color:#c3d0dc;font-size:.75rem}.hero-number strong{display:block;font-size:2.1rem;font-weight:500;line-height:1.4;letter-spacing:-.03em}.hero-number .light{color:#b8e2d5}.hero-number em{display:block;font-style:normal;color:#b7c4d0;font-size:.71rem}.meta{display:flex;gap:22px;flex-wrap:wrap;font-size:.72rem;color:#b4c4d1;border-top:1px solid #425066;margin-top:30px;padding-top:18px}.section-nav{background:white;border-bottom:1px solid var(--border)}.nav-inner{display:flex;gap:5px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}.section-nav a{display:flex;align-items:center;min-height:44px;font-size:.78rem;padding:8px 13px;text-decoration:none;color:#485867;border-radius:6px}.section-nav a:hover{background:#edf6f2}.overview{padding-top:32px}.coverage{display:flex;align-items:start;gap:18px;background:#f5faf8;border:1px solid #d9e9e3;border-radius:var(--radius);padding:19px 22px;margin-bottom:24px}.coverage strong{font-size:.86rem;white-space:nowrap}.coverage p{font-size:.82rem;margin:0;color:#4c625a}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.kpi-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:18px 20px}.kpi-item .label{display:block;font-size:.73rem;color:var(--text-secondary)}.kpi-item strong{display:block;font-size:1.65rem;font-weight:500;letter-spacing:-.025em;margin:2px 0}.kpi-item .detail{font-size:.7rem;color:var(--text-secondary)}.kpi-item.unavailable{background:#fafaf8}.kpi-item.unavailable strong{font-size:1.4rem;color:#69737c}.research-section{padding-top:50px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:17px;margin-bottom:22px}.section-heading h2{margin:0}.section-heading p{max-width:510px;margin:0;font-size:.8rem;color:var(--text-secondary)}.section-index{display:block;font-size:.7rem;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;font-weight:600;margin-bottom:8px}.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.chart-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.035);min-width:0}.chart-card h3{margin-bottom:7px}.chart-number{font-size:.67rem;color:var(--text-muted);letter-spacing:.1em;display:block;margin-bottom:7px}.subtitle{font-size:.72rem;color:var(--text-secondary);margin-bottom:17px;line-height:1.55}.chart-container{position:relative;height:clamp(260px,31vw,320px);width:100%;min-width:0}.chart-container.tall{height:350px}.chart-insight{margin-top:17px;padding-top:15px;border-top:1px solid var(--border);color:var(--text-secondary);font-size:.8rem;line-height:1.7}.chart-insight p{margin:0}.source{font-size:.69rem;margin-top:9px;color:var(--text-secondary)}.source a{color:var(--text-secondary)}details{margin-top:12px;border-top:1px solid #eef1f1;padding-top:5px}summary{font-size:.75rem;font-weight:500;min-height:44px;padding:10px 0;color:var(--teal)}.table-wrap{overflow-x:auto;border:1px solid #e9eded;border-radius:7px}table{border-collapse:collapse;width:100%;font-size:.72rem;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:9px 11px;text-align:right;border-bottom:1px solid #e9eded}th{background:#f1f6f4;font-weight:500;color:#38574d}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}caption{text-align:left;padding:10px 12px;color:var(--text-secondary);white-space:normal}.unavailable-card{display:grid;grid-template-columns:1fr 1fr;gap:28px;grid-column:1/-1;background:#fbfaf6}.unavailable-state{background:#f1eee4;border:1px dashed #d3ccb8;border-radius:10px;min-height:190px;display:flex;flex-direction:column;justify-content:center;padding:25px}.unavailable-state strong{font-weight:500;font-size:2.1rem;color:#6d6754}.unavailable-state p{margin:5px 0 0;font-size:.8rem;color:#635e50}.explanation{font-size:.8rem;color:var(--text-secondary)}.note{font-size:.75rem;color:var(--text-secondary);margin-top:15px}.dependency-warning{background:#fff1ec;border:1px solid #eac4b7;color:#743823;padding:18px;border-radius:10px;margin-bottom:25px;font-size:.85rem}.dependency-warning[hidden]{display:none}.monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.news-card{border:1px solid var(--border);border-radius:12px;padding:22px;background:var(--card-alt)}.news-card .event-tag{font-size:.65rem;font-weight:600;letter-spacing:.07em;color:#51685d;display:inline-block;border:1px solid #ccdbd3;padding:3px 7px;border-radius:4px;margin-bottom:15px}.news-card h3{font-size:.95rem;margin-bottom:12px}.news-card p{font-size:.8rem;color:var(--text-secondary)}.news-card .date{font-size:.68rem;color:var(--text-secondary)}.risks-table{white-space:normal;font-size:.78rem;min-width:650px}.risks-table th,.risks-table td{text-align:left;vertical-align:top;padding:14px}.risks-table th:first-child{min-width:150px}.risk-level{display:inline-block;font-size:.65rem;padding:2px 7px;border-radius:4px;background:#fff0df;color:#775321;white-space:nowrap}.thesis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.thesis-card{padding:24px;border-radius:12px;background:#f8f9fa;border:1px solid var(--border)}.thesis-card.base{background:#edf7f2;border-color:#c6dfd3}.thesis-card .value{display:block;font-size:2rem;font-weight:500;letter-spacing:-.04em;margin:8px 0 13px}.thesis-card p{font-size:.8rem;color:var(--text-secondary);margin-bottom:12px}.thesis-card small{font-size:.7rem;color:var(--text-secondary)}.closing-thesis{border-left:3px solid var(--secondary);padding:10px 0 10px 22px;margin:27px 0;font-size:1.03rem;color:#354c42}.footer{margin-top:52px;background:#f7f9f8;border-top:1px solid var(--border);padding:32px 0}.footer-top{display:flex;justify-content:space-between;gap:30px;font-size:.75rem;margin-bottom:22px}.footer-links{display:flex;gap:20px;flex-wrap:wrap}.disclaimer{font-size:.7rem;color:#5b6875;max-width:1100px;line-height:1.8}.footer .stamp{font-size:.67rem;color:#596877;margin:18px 0 0}noscript{display:block;padding:20px;background:#fff4dd}.chart-unavailable .chart-container{display:none}.chart-unavailable details{margin-top:15px}
+    @media(min-width:1100px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi-item:nth-child(n+6){grid-column:auto}.kpi-item:last-child{grid-column:span 2}}
+    @media(max-width:820px){.wrap{padding-left:22px;padding-right:22px}.company-row{grid-template-columns:1fr;gap:32px}.header-top{align-items:flex-start}.dashboard-header{padding-top:34px}.section-heading{display:block}.section-heading p{margin-top:12px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.coverage{display:block}.coverage strong{display:block;margin-bottom:8px}.monitor-grid,.thesis-grid{grid-template-columns:1fr}.unavailable-card{grid-template-columns:1fr}.footer-top{display:block}.footer-links{margin-top:15px}}
+    @media(max-width:600px){.wrap{padding-left:16px;padding-right:16px}.sample-bar{font-size:.67rem}.sample-bar span{display:none}.header-top{display:block;margin-bottom:25px}.header-actions{margin-top:18px}.hero-numbers{gap:18px}.hero-number strong{font-size:1.8rem}.meta{gap:8px 18px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi-item{padding:14px}.kpi-item strong{font-size:1.4rem}.kpi-item:last-child{grid-column:span 2}.charts-grid{grid-template-columns:1fr;gap:16px}.chart-card{padding:17px}.chart-container{height:275px}.section-nav a{font-size:.72rem;padding:8px 10px}.research-section{padding-top:37px}h2{font-size:1.45rem}.coverage{padding:17px}.chart-container.tall{height:330px}.footer-links{gap:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{.sample-bar{position:static}.section-nav,.header-actions,.skip-link{display:none}.dashboard-header{background:#fff;color:#172a3b;border-bottom:2px solid #ccc;padding:20px 0}.eyebrow,.intro,.tagline,.hero-number small,.hero-number em,.meta{color:#435464}.hero-number .light{color:#205746}.chart-card,.kpi-item,.news-card,.thesis-card{break-inside:avoid;box-shadow:none}.wrap{max-width:none;padding:0 15px}.chart-container{height:260px}.charts-grid{grid-template-columns:1fr 1fr}.research-section{padding-top:28px}.footer{margin-top:25px}.chart-card details{display:none}body{font-size:11px}.chart-insight{font-size:10px}.subtitle{font-size:9px}}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to dashboard</a>
+<div class="sample-bar">FICTIONAL SAMPLE · NO REAL SECURITY <span>All inputs and company narratives are synthetic teaching assumptions.</span></div>
+<header class="dashboard-header">
+  <div class="wrap">
+    <div class="header-top"><div class="eyebrow">Equity Research / Sample output</div><div class="header-actions"><a class="button primary" href="DEMO_research_20261205.md">Read the research report</a><button class="button" type="button" id="print-button">Print dashboard</button></div></div>
+    <div class="company-row">
+      <div><div class="tagline"><span class="ticker">DEMO</span> Fictional industrial business · Not listed</div><h1>Example<br>Manufacturing</h1><p class="intro">A guided example of how financial evidence, business analysis, and valuation become one research dashboard. These are author-created assumptions, not a recommendation.</p><span class="rating">INSUFFICIENT EVIDENCE</span></div>
+      <div class="hero-numbers"><div class="hero-number"><small>Synthetic quote</small><strong id="hero-price">$24.00</strong><em>USD / common share</em></div><div class="hero-number"><small>Base DCF value</small><strong class="light" id="hero-value">$35.60</strong><em>Illustrative model · USD / share</em></div><div class="hero-number"><small>Margin of safety</small><strong id="hero-mos">32.58%</strong><em>(Value − price) ÷ value</em></div><div class="hero-number"><small>Modeled upside</small><strong id="hero-upside">48.32%</strong><em>(Value − price) ÷ price</em></div></div>
+    </div>
+    <div class="meta"><span>Analysis: 05 Dec 2026</span><span>Assumed quote: 04 Dec 2026, 16:00 −05:00</span><span>Financial cutoff: 30 Sep 2026</span><span>Reporting &amp; trading currency: USD</span></div>
+  </div>
+</header>
+<nav class="section-nav" aria-label="Dashboard sections"><div class="wrap nav-inner"><a href="#income">Income</a><a href="#balance">Balance sheet</a><a href="#cash">Cash &amp; returns</a><a href="#valuation">Valuation</a><a href="#peers">Peers</a><a href="#monitoring">Monitoring</a><a href="#risks">Risks</a><a href="#thesis">Thesis</a></div></nav>
+<main class="wrap" id="overview">
+  <section class="overview" aria-label="Overview">
+    <div class="coverage"><strong>Read this sample</strong><p>Ten annual observations, eight standalone quarters, three fictional peers, and three valuation perspectives. Every chart uses the accompanying <a href="DEMO_data_20261205.md">sample data</a>; interpretation follows the <a href="DEMO_research_20261205.md">research report</a>. Open “View data” beneath a chart for its numerical record.</p></div>
+    <noscript>JavaScript is disabled. Read the <a href="DEMO_data_20261205.md">complete Markdown data tables</a> and <a href="DEMO_research_20261205.md">research report</a> instead.</noscript>
+    <div class="dependency-warning" id="dependency-warning" role="status" hidden></div>
+    <div class="kpis" id="kpis" aria-label="Key performance indicators"></div>
+  </section>
+  <section class="research-section" id="income"><div class="section-heading"><h2><span class="section-index">01 / Operating trajectory</span>Income &amp; momentum</h2><p>Historical observations are synthetic. TTM means the four quarters from 2025 Q4 through 2026 Q3.</p></div><div class="charts-grid" id="income-charts"></div></section>
+  <section class="research-section" id="balance"><div class="section-heading"><h2><span class="section-index">02 / Financial resilience</span>Balance sheet</h2><p>Point-in-time balances stay separate from flow metrics. The latest snapshot is 30 September 2026.</p></div><div class="charts-grid" id="balance-charts"></div></section>
+  <section class="research-section" id="cash"><div class="section-heading"><h2><span class="section-index">03 / Economics of ownership</span>Cash generation &amp; returns</h2><p>Reported OCF minus CapEx is a cash metric. The report separately reconciles owner earnings and modeled FCFF.</p></div><div class="charts-grid" id="cash-charts"></div></section>
+  <section class="research-section" id="valuation"><div class="section-heading"><h2><span class="section-index">04 / Price versus assumptions</span>Valuation</h2><p>DCF scenarios are model outputs. The earnings-power check is $21.00 and the fictional peer-multiple check is $30.00 per share.</p></div><div class="charts-grid" id="valuation-charts"></div></section>
+  <section class="research-section" id="peers"><div class="section-heading"><h2><span class="section-index">05 / Relative perspective</span>Peers &amp; expectations</h2><p>Peer A, B, and C are fictional comparison rows. Forward P/E uses assumed FY2027 EPS, not analyst consensus.</p></div><div class="charts-grid" id="peer-charts"></div></section>
+  <section class="research-section" id="monitoring"><div class="section-heading"><h2><span class="section-index">06 / What to watch</span>Hypothetical catalysts</h2><p>No real news events are included. These monitoring conditions come from the sample report.</p></div><div class="monitor-grid" id="monitor-grid"></div></section>
+  <section class="research-section" id="risks"><div class="section-heading"><h2><span class="section-index">07 / The downside case</span>Risk register</h2><p>Likelihood and severity are illustrative research judgments, not measured probabilities.</p></div><div class="table-wrap"><table class="risks-table"><caption>Fictional risk assessment · see report section 8 for the pre-mortem</caption><thead><tr><th scope="col">Risk factor</th><th scope="col">Likelihood</th><th scope="col">Impact</th><th scope="col">Severity</th><th scope="col">Monitoring / mitigation</th></tr></thead><tbody id="risk-rows"></tbody></table></div></section>
+  <section class="research-section" id="thesis"><div class="section-heading"><h2><span class="section-index">08 / Scenario discipline</span>Thesis summary</h2><p>One dataset, different assumptions. The modeled discount does not establish an investable opportunity.</p></div><div class="thesis-grid" id="thesis-grid"></div><p class="closing-thesis" id="closing-thesis"></p></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div><strong>Equity Research · Fictional output sample</strong><br>19 analytical slots · 18 charts · explicit missing-data treatment</div><div class="footer-links"><a href="DEMO_research_20261205.md">Research report</a><a href="DEMO_data_20261205.md">Data &amp; assumptions</a><a href="sample-data.json">Machine-readable data</a><a href="README.md">About this sample</a></div></div><p class="disclaimer"><strong>IMPORTANT DISCLAIMER:</strong> This analysis is for educational and research purposes only. It is not financial advice. The intrinsic value estimates are based on assumptions that may prove incorrect. All investments carry risk of permanent capital loss. Past performance does not guarantee future results. Consult qualified financial professionals before making investment decisions. Always do your own due diligence.</p><p class="disclaimer">All financial figures, company characteristics, peer comparisons, and model assumptions in this sample are fictional. No real issuer, exchange quote, analyst target, or news event is represented. Chart libraries and fonts load from external CDNs; the data and application code are embedded in this HTML file. Sources: the accompanying synthetic dataset and sample report.</p><p class="stamp" id="run-stamp"></p></div></footer>
+<script type="application/json" id="sample-data">{
+  "metadata": {
+    "company": "Example Manufacturing",
+    "ticker": "DEMO",
+    "fictional": true,
+    "runGeneratedAt": "2026-12-05T14:04:57+07:00",
+    "cutoff": "2026-12-04",
+    "units": "USD millions except per-share USD, shares millions, ratios x, margins %",
+    "source": "Author-created synthetic assumptions; no company filings, live quote, or real analyst forecasts",
+    "rating": "INSUFFICIENT EVIDENCE",
+    "coverage": "10 annual observations 2016–2025; 8 standalone quarters 2024 Q4–2026 Q3"
+  },
+  "annual": [
+    {
+      "year": 2016,
+      "revenue": 900,
+      "grossProfit": 288,
+      "ebit": 90,
+      "netIncome": 54,
+      "shares": 100,
+      "eps": 0.54,
+      "grossMargin": 32,
+      "operatingMargin": 10,
+      "netMargin": 6,
+      "ocf": 67.5,
+      "capex": 36,
+      "fcf": 31.5,
+      "da": 22.5,
+      "sbc": 5.4,
+      "dividends": 16.2,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1200,
+      "liabilities": 550,
+      "equity": 650,
+      "cash": 100,
+      "debt": 300,
+      "currentRatio": 1.5,
+      "roic": 9
+    },
+    {
+      "year": 2017,
+      "revenue": 960,
+      "grossProfit": 316.8,
+      "ebit": 100.8,
+      "netIncome": 62.4,
+      "shares": 100,
+      "eps": 0.624,
+      "grossMargin": 33,
+      "operatingMargin": 10.5,
+      "netMargin": 6.5,
+      "ocf": 78,
+      "capex": 38.4,
+      "fcf": 39.6,
+      "da": 24,
+      "sbc": 5.76,
+      "dividends": 18.72,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1310,
+      "liabilities": 595,
+      "equity": 715,
+      "cash": 120,
+      "debt": 290,
+      "currentRatio": 1.55,
+      "roic": 9.6
+    },
+    {
+      "year": 2018,
+      "revenue": 1035,
+      "grossProfit": 346.725,
+      "ebit": 113.85,
+      "netIncome": 72.45,
+      "shares": 100,
+      "eps": 0.7245,
+      "grossMargin": 33.5,
+      "operatingMargin": 11,
+      "netMargin": 7,
+      "ocf": 90.5625,
+      "capex": 41.4,
+      "fcf": 49.1625,
+      "da": 25.875,
+      "sbc": 6.21,
+      "dividends": 21.735,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1420,
+      "liabilities": 640,
+      "equity": 780,
+      "cash": 140,
+      "debt": 280,
+      "currentRatio": 1.6,
+      "roic": 10.4
+    },
+    {
+      "year": 2019,
+      "revenue": 1120,
+      "grossProfit": 380.8,
+      "ebit": 128.8,
+      "netIncome": 84,
+      "shares": 100,
+      "eps": 0.84,
+      "grossMargin": 34,
+      "operatingMargin": 11.5,
+      "netMargin": 7.5,
+      "ocf": 105,
+      "capex": 44.8,
+      "fcf": 60.2,
+      "da": 28,
+      "sbc": 6.72,
+      "dividends": 25.2,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1530,
+      "liabilities": 685,
+      "equity": 845,
+      "cash": 160,
+      "debt": 270,
+      "currentRatio": 1.65,
+      "roic": 11.3
+    },
+    {
+      "year": 2020,
+      "revenue": 1060,
+      "grossProfit": 339.2,
+      "ebit": 95.4,
+      "netIncome": 53,
+      "shares": 100,
+      "eps": 0.53,
+      "grossMargin": 32,
+      "operatingMargin": 9,
+      "netMargin": 5,
+      "ocf": 66.25,
+      "capex": 42.4,
+      "fcf": 23.85,
+      "da": 26.5,
+      "sbc": 6.36,
+      "dividends": 15.9,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1640,
+      "liabilities": 730,
+      "equity": 910,
+      "cash": 180,
+      "debt": 260,
+      "currentRatio": 1.7,
+      "roic": 8.6
+    },
+    {
+      "year": 2021,
+      "revenue": 1250,
+      "grossProfit": 425,
+      "ebit": 150,
+      "netIncome": 100,
+      "shares": 100,
+      "eps": 1,
+      "grossMargin": 34,
+      "operatingMargin": 12,
+      "netMargin": 8,
+      "ocf": 125,
+      "capex": 50,
+      "fcf": 75,
+      "da": 31.25,
+      "sbc": 7.5,
+      "dividends": 30,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1750,
+      "liabilities": 775,
+      "equity": 975,
+      "cash": 200,
+      "debt": 250,
+      "currentRatio": 1.75,
+      "roic": 12.8
+    },
+    {
+      "year": 2022,
+      "revenue": 1400,
+      "grossProfit": 490,
+      "ebit": 182,
+      "netIncome": 126,
+      "shares": 100,
+      "eps": 1.26,
+      "grossMargin": 35,
+      "operatingMargin": 13,
+      "netMargin": 9,
+      "ocf": 157.5,
+      "capex": 56,
+      "fcf": 101.5,
+      "da": 35,
+      "sbc": 8.4,
+      "dividends": 37.8,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1860,
+      "liabilities": 820,
+      "equity": 1040,
+      "cash": 220,
+      "debt": 240,
+      "currentRatio": 1.8,
+      "roic": 14.1
+    },
+    {
+      "year": 2023,
+      "revenue": 1560,
+      "grossProfit": 561.6,
+      "ebit": 218.4,
+      "netIncome": 148.2,
+      "shares": 100,
+      "eps": 1.482,
+      "grossMargin": 36,
+      "operatingMargin": 14,
+      "netMargin": 9.5,
+      "ocf": 185.25,
+      "capex": 62.4,
+      "fcf": 122.85,
+      "da": 39,
+      "sbc": 9.36,
+      "dividends": 44.46,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 1970,
+      "liabilities": 865,
+      "equity": 1105,
+      "cash": 240,
+      "debt": 230,
+      "currentRatio": 1.85,
+      "roic": 15.3
+    },
+    {
+      "year": 2024,
+      "revenue": 1740,
+      "grossProfit": 643.8,
+      "ebit": 261,
+      "netIncome": 174,
+      "shares": 100,
+      "eps": 1.74,
+      "grossMargin": 37,
+      "operatingMargin": 15,
+      "netMargin": 10,
+      "ocf": 217.5,
+      "capex": 69.6,
+      "fcf": 147.9,
+      "da": 43.5,
+      "sbc": 10.44,
+      "dividends": 52.2,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 10,
+      "assets": 2080,
+      "liabilities": 910,
+      "equity": 1170,
+      "cash": 270,
+      "debt": 220,
+      "currentRatio": 1.9,
+      "roic": 16.5
+    },
+    {
+      "year": 2025,
+      "revenue": 1920,
+      "grossProfit": 729.6,
+      "ebit": 307.2,
+      "netIncome": 211.2,
+      "shares": 100,
+      "eps": 2.112,
+      "grossMargin": 38,
+      "operatingMargin": 16,
+      "netMargin": 11,
+      "ocf": 264,
+      "capex": 76.8,
+      "fcf": 187.2,
+      "da": 48,
+      "sbc": 11.52,
+      "dividends": 63.36,
+      "buybacks": 0,
+      "issuance": 0,
+      "acquisitions": 0,
+      "debtRepayment": 20,
+      "assets": 2190,
+      "liabilities": 955,
+      "equity": 1235,
+      "cash": 310,
+      "debt": 200,
+      "currentRatio": 1.95,
+      "roic": 17.8
+    }
+  ],
+  "quarter": [
+    {
+      "period": "2024 Q4",
+      "revenue": 460,
+      "grossProfit": 170.2,
+      "ebit": 69,
+      "netIncome": 46,
+      "eps": 0.46,
+      "grossMargin": 37,
+      "operatingMargin": 15,
+      "netMargin": 10,
+      "ocf": 57.5,
+      "capex": 18.4,
+      "fcf": 39.1,
+      "cash": 270,
+      "debt": 220,
+      "yoyRevenue": null,
+      "qoqRevenue": null
+    },
+    {
+      "period": "2025 Q1",
+      "revenue": 450,
+      "grossProfit": 171,
+      "ebit": 72,
+      "netIncome": 49.5,
+      "eps": 0.495,
+      "grossMargin": 38,
+      "operatingMargin": 16,
+      "netMargin": 11,
+      "ocf": 61.875,
+      "capex": 18,
+      "fcf": 43.875,
+      "cash": 280,
+      "debt": 215,
+      "yoyRevenue": null,
+      "qoqRevenue": -2.173913
+    },
+    {
+      "period": "2025 Q2",
+      "revenue": 470,
+      "grossProfit": 178.6,
+      "ebit": 75.2,
+      "netIncome": 51.7,
+      "eps": 0.517,
+      "grossMargin": 38,
+      "operatingMargin": 16,
+      "netMargin": 11,
+      "ocf": 64.625,
+      "capex": 18.8,
+      "fcf": 45.825,
+      "cash": 290,
+      "debt": 210,
+      "yoyRevenue": null,
+      "qoqRevenue": 4.444444
+    },
+    {
+      "period": "2025 Q3",
+      "revenue": 480,
+      "grossProfit": 182.4,
+      "ebit": 76.8,
+      "netIncome": 52.8,
+      "eps": 0.528,
+      "grossMargin": 38,
+      "operatingMargin": 16,
+      "netMargin": 11,
+      "ocf": 66,
+      "capex": 19.2,
+      "fcf": 46.8,
+      "cash": 300,
+      "debt": 205,
+      "yoyRevenue": null,
+      "qoqRevenue": 2.12766
+    },
+    {
+      "period": "2025 Q4",
+      "revenue": 520,
+      "grossProfit": 197.6,
+      "ebit": 83.2,
+      "netIncome": 57.2,
+      "eps": 0.572,
+      "grossMargin": 38,
+      "operatingMargin": 16,
+      "netMargin": 11,
+      "ocf": 71.5,
+      "capex": 20.8,
+      "fcf": 50.7,
+      "cash": 310,
+      "debt": 200,
+      "yoyRevenue": 13.043478,
+      "qoqRevenue": 8.333333
+    },
+    {
+      "period": "2026 Q1",
+      "revenue": 495,
+      "grossProfit": 190.575,
+      "ebit": 81.675,
+      "netIncome": 56.925,
+      "eps": 0.56925,
+      "grossMargin": 38.5,
+      "operatingMargin": 16.5,
+      "netMargin": 11.5,
+      "ocf": 71.15625,
+      "capex": 19.8,
+      "fcf": 51.35625,
+      "cash": 320,
+      "debt": 195,
+      "yoyRevenue": 10,
+      "qoqRevenue": -4.807692
+    },
+    {
+      "period": "2026 Q2",
+      "revenue": 520,
+      "grossProfit": 200.2,
+      "ebit": 85.8,
+      "netIncome": 59.8,
+      "eps": 0.598,
+      "grossMargin": 38.5,
+      "operatingMargin": 16.5,
+      "netMargin": 11.5,
+      "ocf": 74.75,
+      "capex": 20.8,
+      "fcf": 53.95,
+      "cash": 330,
+      "debt": 190,
+      "yoyRevenue": 10.638298,
+      "qoqRevenue": 5.050505
+    },
+    {
+      "period": "2026 Q3",
+      "revenue": 540,
+      "grossProfit": 207.9,
+      "ebit": 89.1,
+      "netIncome": 62.1,
+      "eps": 0.621,
+      "grossMargin": 38.5,
+      "operatingMargin": 16.5,
+      "netMargin": 11.5,
+      "ocf": 77.625,
+      "capex": 21.6,
+      "fcf": 56.025,
+      "cash": 340,
+      "debt": 185,
+      "yoyRevenue": 12.5,
+      "qoqRevenue": 3.846154
+    }
+  ],
+  "ttm": {
+    "period": "TTM to 2026-09-30",
+    "revenue": 2075,
+    "grossProfit": 796.275,
+    "ebit": 339.775,
+    "netIncome": 236.025,
+    "ocf": 295.03125,
+    "capex": 83,
+    "fcf": 212.03125,
+    "eps": 2.36025,
+    "grossMargin": 38.374699,
+    "netMargin": 11.374699,
+    "operatingMargin": 16.374699,
+    "fcfMargin": 10.218373,
+    "yoyRevenue": 11.55914
+  },
+  "latest": {
+    "date": "2026-09-30",
+    "cash": 340,
+    "debt": 185,
+    "assets": 2450,
+    "liabilities": 1140,
+    "equity": 1310,
+    "currentRatio": 2.1,
+    "currentAssets": 1050,
+    "currentLiabilities": 500,
+    "averageEquity": 1272.5,
+    "averageAssets": 2320,
+    "investedCapital": 1235,
+    "receivables": 330,
+    "inventory": 260,
+    "ppe": 1080,
+    "otherAssets": 440,
+    "averageDenominatorBasis": "Independent synthetic TTM-average assumptions for the twelve months ended 2026-09-30; not calculated from the displayed FY2025 and latest balance sheets."
+  },
+  "quote": {
+    "price": 24,
+    "currency": "USD",
+    "timestamp": "2026-12-04T16:00:00-05:00",
+    "exchange": "Fictional; not listed",
+    "shares": 100,
+    "marketCap": 2400,
+    "enterpriseValue": 2245
+  },
+  "assumptions": {
+    "taxRate": 25,
+    "afterTaxInterest": 9,
+    "maintenanceCapex": 60,
+    "sbcEconomicCost": 12,
+    "forwardEps": 2.5,
+    "forwardPeriod": "FY2027",
+    "normalizedEquityEarnings": 210,
+    "epvCostEquity": 10,
+    "peerPe": 12,
+    "netBorrowing": 0,
+    "dcfBase": 209.03125
+  },
+  "ratios": {
+    "roe": 18.548134,
+    "roa": 10.173491,
+    "roic": 20.634109,
+    "pFcf": 11.319086,
+    "forwardPe": 9.6,
+    "pSales": 1.156627,
+    "pBook": 1.832061,
+    "evRevenue": 1.081928,
+    "pe": 10.168414,
+    "netCash": 155
+  },
+  "scenarios": [
+    {
+      "name": "Bear",
+      "growth1to5": 0,
+      "growth6to10": 1.5,
+      "wacc": 11.5,
+      "terminalGrowth": 1.5,
+      "flows": [
+        {
+          "year": 1,
+          "fcff": 209.03125,
+          "pv": 187.471973
+        },
+        {
+          "year": 2,
+          "fcff": 209.03125,
+          "pv": 168.136299
+        },
+        {
+          "year": 3,
+          "fcff": 209.03125,
+          "pv": 150.794887
+        },
+        {
+          "year": 4,
+          "fcff": 209.03125,
+          "pv": 135.242051
+        },
+        {
+          "year": 5,
+          "fcff": 209.03125,
+          "pv": 121.293319
+        },
+        {
+          "year": 6,
+          "fcff": 212.166719,
+          "pv": 110.414995
+        },
+        {
+          "year": 7,
+          "fcff": 215.34922,
+          "pv": 100.512305
+        },
+        {
+          "year": 8,
+          "fcff": 218.579458,
+          "pv": 91.497748
+        },
+        {
+          "year": 9,
+          "fcff": 221.85815,
+          "pv": 83.291672
+        },
+        {
+          "year": 10,
+          "fcff": 225.186022,
+          "pv": 75.821567
+        }
+      ],
+      "pvFlows": 1224.476815,
+      "terminalValue": 2285.638123,
+      "pvTerminal": 769.588904,
+      "terminalWeight": 38.593959,
+      "enterpriseValue": 1994.065719,
+      "equityValue": 2149.065719,
+      "value": 21.490657,
+      "mos": -11.676436,
+      "upside": -10.455595
+    },
+    {
+      "name": "Base",
+      "growth1to5": 5,
+      "growth6to10": 2.5,
+      "wacc": 9.5,
+      "terminalGrowth": 2.5,
+      "flows": [
+        {
+          "year": 1,
+          "fcff": 219.482813,
+          "pv": 200.440925
+        },
+        {
+          "year": 2,
+          "fcff": 230.456953,
+          "pv": 192.203626
+        },
+        {
+          "year": 3,
+          "fcff": 241.979801,
+          "pv": 184.304847
+        },
+        {
+          "year": 4,
+          "fcff": 254.078791,
+          "pv": 176.730675
+        },
+        {
+          "year": 5,
+          "fcff": 266.78273,
+          "pv": 169.467771
+        },
+        {
+          "year": 6,
+          "fcff": 273.452299,
+          "pv": 158.634215
+        },
+        {
+          "year": 7,
+          "fcff": 280.288606,
+          "pv": 148.493215
+        },
+        {
+          "year": 8,
+          "fcff": 287.295821,
+          "pv": 139.000498
+        },
+        {
+          "year": 9,
+          "fcff": 294.478217,
+          "pv": 130.114621
+        },
+        {
+          "year": 10,
+          "fcff": 301.840172,
+          "pv": 121.796792
+        }
+      ],
+      "pvFlows": 1621.187185,
+      "terminalValue": 4419.802521,
+      "pvTerminal": 1783.45302,
+      "terminalWeight": 52.38301,
+      "enterpriseValue": 3404.640205,
+      "equityValue": 3559.640205,
+      "value": 35.596402,
+      "mos": 32.577456,
+      "upside": 48.318342
+    },
+    {
+      "name": "Bull",
+      "growth1to5": 8,
+      "growth6to10": 3,
+      "wacc": 8.5,
+      "terminalGrowth": 3,
+      "flows": [
+        {
+          "year": 1,
+          "fcff": 225.75375,
+          "pv": 208.067972
+        },
+        {
+          "year": 2,
+          "fcff": 243.81405,
+          "pv": 207.109134
+        },
+        {
+          "year": 3,
+          "fcff": 263.319174,
+          "pv": 206.154714
+        },
+        {
+          "year": 4,
+          "fcff": 284.384708,
+          "pv": 205.204692
+        },
+        {
+          "year": 5,
+          "fcff": 307.135485,
+          "pv": 204.259048
+        },
+        {
+          "year": 6,
+          "fcff": 316.349549,
+          "pv": 193.904903
+        },
+        {
+          "year": 7,
+          "fcff": 325.840036,
+          "pv": 184.075622
+        },
+        {
+          "year": 8,
+          "fcff": 335.615237,
+          "pv": 174.7446
+        },
+        {
+          "year": 9,
+          "fcff": 345.683694,
+          "pv": 165.886579
+        },
+        {
+          "year": 10,
+          "fcff": 356.054205,
+          "pv": 157.477582
+        }
+      ],
+      "pvFlows": 1906.884846,
+      "terminalValue": 6667.924194,
+      "pvTerminal": 2949.12562,
+      "terminalWeight": 60.731451,
+      "enterpriseValue": 4856.010465,
+      "equityValue": 5011.010465,
+      "value": 50.110105,
+      "mos": 52.105468,
+      "upside": 108.792103
+    }
+  ],
+  "peers": [
+    {
+      "name": "DEMO",
+      "revenueGrowth": 11.55914,
+      "grossMargin": 38.374699,
+      "operatingMargin": 16.374699,
+      "fcfMargin": 10.218373,
+      "forwardPe": 9.6,
+      "currentRatio": 2.1,
+      "debtEquity": 0.141221
+    },
+    {
+      "name": "Peer A",
+      "revenueGrowth": 8,
+      "grossMargin": 35,
+      "operatingMargin": 14,
+      "fcfMargin": 9,
+      "forwardPe": 11,
+      "currentRatio": 1.8,
+      "debtEquity": 0.3
+    },
+    {
+      "name": "Peer B",
+      "revenueGrowth": 10,
+      "grossMargin": 40,
+      "operatingMargin": 17,
+      "fcfMargin": 11,
+      "forwardPe": 12,
+      "currentRatio": 2,
+      "debtEquity": 0.2
+    },
+    {
+      "name": "Peer C",
+      "revenueGrowth": 6,
+      "grossMargin": 33,
+      "operatingMargin": 12,
+      "fcfMargin": 8,
+      "forwardPe": 14,
+      "currentRatio": 1.6,
+      "debtEquity": 0.4
+    }
+  ],
+  "analystTargets": null,
+  "nextEarningsDate": null,
+  "ownerEarnings": 223.03125,
+  "sensitivity": [
+    {
+      "wacc": 8.5,
+      "values": [
+        36.758867,
+        41.342285,
+        47.75907
+      ]
+    },
+    {
+      "wacc": 9.5,
+      "values": [
+        32.282702,
+        35.596402,
+        40.014669
+      ]
+    },
+    {
+      "wacc": 10.5,
+      "values": [
+        28.803609,
+        31.288893,
+        34.484259
+      ]
+    }
+  ]
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const data = JSON.parse(document.getElementById('sample-data').textContent);
+  const annual = data.annual, quarter = data.quarter, latest = data.latest, ttm = data.ttm, base = data.scenarios.find(s => s.name === 'Base');
+  const fmt = (n, d=2) => Number.isFinite(n) ? new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n) : 'N/A';
+  const money = n => '$' + fmt(n);
+  const pct = n => fmt(n) + '%';
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const colors = ['#79b7a5','#eea18e','#6587b2','#b1a0c5','#d7b96c'];
+  const strong = ['#237b6a','#a64d39','#466b9c','#81689a','#877020'];
+  const series = (label, values, color=0, extras={}) => ({label,data:values,backgroundColor:colors[color],borderColor:strong[color],borderWidth:1.6,pointRadius:3,pointHoverRadius:5,spanGaps:false,...extras});
+  document.getElementById('hero-price').textContent=money(data.quote.price);
+  document.getElementById('hero-value').textContent=money(base.value);
+  document.getElementById('hero-mos').textContent=pct(base.mos);
+  document.getElementById('hero-upside').textContent=pct(base.upside);
+  document.getElementById('run-stamp').textContent='Run generated at: '+data.metadata.runGeneratedAt+' · Analysis 2026-12-05 · Synthetic evidence cutoff '+data.metadata.cutoff+'.';
+  document.getElementById('print-button').addEventListener('click',()=>window.print());
+  const kpis = [
+    ['Market capitalization','$'+fmt(data.quote.marketCap,0)+'m','Assumed $24 × 100m current diluted shares'],
+    ['Revenue TTM','$'+fmt(ttm.revenue,0)+'m','Four quarters to 30 Sep 2026'],
+    ['FCF margin',pct(ttm.fcfMargin),'(OCF − CapEx) / revenue · TTM'],
+    ['Gross margin',pct(ttm.grossMargin),'Gross profit / revenue · TTM'],
+    ['Net cash','$'+fmt(data.ratios.netCash,0)+'m','Cash $340m less debt $185m'],
+    ['Forward P/E',fmt(data.ratios.forwardPe)+'×','Assumed FY2027 EPS $2.50'],
+    ['Price / FCF',fmt(data.ratios.pFcf)+'×','Market cap / reported FCF TTM'],
+    ['Next earnings date','N/A','No real company or scheduled release'],
+    ['Analyst mean target','N/A','No analyst coverage in this fictional sample']
+  ];
+  document.getElementById('kpis').innerHTML=kpis.map(([label,value,detail])=>`<div class="kpi-item ${value==='N/A'?'unavailable':''}"><span class="label">${esc(label)}</span><strong>${esc(value)}</strong><span class="detail">${esc(detail)}</span></div>`).join('');
+  const aYears=annual.map(r=>String(r.year)), qPeriods=quarter.map(r=>r.period), a5=annual.slice(-5), pNames=data.peers.map(r=>r.name);
+  const charts=[
+    {id:1,group:'income',title:'Revenue and net income',subtitle:'FY2016–2025 · USD millions · separate labeled axes',type:'bar',labels:aYears,unit:'USD m',rightUnit:'USD m',datasets:[series('Revenue',annual.map(r=>r.revenue),0,{yAxisID:'y'}),series('Net income',annual.map(r=>r.netIncome),2,{type:'line',yAxisID:'y1'})],insight:'Revenue rises from $900m to $1,920m across ten observations, while net income rises from $54m to $211.20m. The 2020 contraction interrupts the path; a smooth extrapolation would hide that synthetic stress year.'},
+    {id:2,group:'income',title:'Diluted earnings per share',subtitle:'FY2016–2025 · USD per common share',type:'bar',labels:aYears,unit:'USD / share',datasets:[series('Diluted EPS',annual.map(r=>r.eps),2)],insight:'EPS increases from $0.54 to $2.11 with a constant assumed 100m-share denominator. This is earnings growth in the teaching dataset, not a benefit from buybacks.'},
+    {id:3,group:'income',title:'Annual profit margins',subtitle:'FY2016–2025 · percentage of revenue',type:'line',labels:aYears,unit:'%',datasets:[series('Gross margin',annual.map(r=>r.grossMargin),0),series('Operating margin',annual.map(r=>r.operatingMargin),2),series('Net margin',annual.map(r=>r.netMargin),1)],insight:'Gross margin expands from 32% to 38% and operating margin from 10% to 16%. All three margins fall in 2020, illustrating why cyclicality belongs in the downside case.'},
+    {id:4,group:'income',title:'Quarterly revenue and growth',subtitle:'2024 Q4–2026 Q3 · USD millions (left), YoY % (right)',type:'bar',labels:qPeriods,unit:'USD m',rightUnit:'%',datasets:[series('Revenue',quarter.map(r=>r.revenue),0),series('Revenue YoY',quarter.map(r=>r.yoyRevenue),2,{type:'line',yAxisID:'y1'})],insight:'2026 Q3 revenue is $540m, up 12.50% from the comparable synthetic quarter. The first four YoY observations remain N/A because their year-earlier comparators are absent.'},
+    {id:5,group:'income',title:'Quarterly margin progression',subtitle:'2024 Q4–2026 Q3 · percentage of revenue',type:'line',labels:qPeriods,unit:'%',datasets:[series('Gross margin',quarter.map(r=>r.grossMargin),0),series('Net margin',quarter.map(r=>r.netMargin),1)],insight:'The latest assumed gross margin is 38.50% and net margin 11.50%. These inputs show operating improvement, but the sample provides no external evidence that the levels are sustainable.'},
+    {id:6,group:'balance',title:'Assets, liabilities and equity',subtitle:'FY2021–2025 · year-end balances · USD millions',type:'bar',labels:a5.map(r=>String(r.year)),unit:'USD m',datasets:[series('Assets',a5.map(r=>r.assets),2),series('Liabilities',a5.map(r=>r.liabilities),1),series('Equity',a5.map(r=>r.equity),0)],insight:'FY2025 assets of $2,190m reconcile to liabilities of $955m plus equity of $1,235m. The latest September 2026 snapshot is shown separately in the report rather than mixed into annual flows.'},
+    {id:7,group:'balance',title:'Liquidity trend',subtitle:'FY2016–2025 · current assets / current liabilities · ×',type:'line',labels:aYears,unit:'×',datasets:[series('Current ratio',annual.map(r=>r.currentRatio),0)],reference:{value:1,label:'1.0× reference'},insight:'The current ratio rises from 1.50× to 1.95× across the annual history; the latest snapshot is 2.10×. The 1.0× line is a simple balance-sheet reference, not a universal safety threshold.'},
+    {id:8,group:'balance',title:'Cash versus total debt',subtitle:'2024 Q4–2026 Q3 · quarter-end balances · USD millions',type:'bar',labels:qPeriods,unit:'USD m',datasets:[series('Cash',quarter.map(r=>r.cash),0),series('Total debt',quarter.map(r=>r.debt),1)],insight:'Latest cash is $340m against debt of $185m, giving $155m of net cash. Treating every dollar as excess cash is a valuation simplification that must be tested against operating requirements.'},
+    {id:9,group:'balance',title:'Latest asset composition',subtitle:'30 Sep 2026 · non-overlapping categories · USD millions',type:'doughnut',labels:['Cash','Receivables','Inventory','Property, plant & equipment','Other assets'],unit:'USD m',datasets:[{label:'Assets',data:[latest.cash,latest.receivables,latest.inventory,latest.ppe,latest.otherAssets],backgroundColor:colors,borderWidth:2,borderColor:'#fff'}],insight:'The five categories total $2,450m, matching total assets. Property, plant and equipment contributes $1,080m, keeping maintenance investment central to the earnings-quality question.'},
+    {id:10,group:'cash',title:'Operating cash, CapEx and FCF',subtitle:'FY2016–2025 · USD millions · CapEx displayed as negative',type:'bar',labels:aYears,unit:'USD m',datasets:[series('Operating cash flow',annual.map(r=>r.ocf),0),series('CapEx outflow',annual.map(r=>-r.capex),1),series('Free cash flow',annual.map(r=>r.fcf),2,{type:'line'})],insight:'FY2025 OCF of $264m less $76.80m CapEx yields $187.20m FCF. Negative CapEx bars show cash leaving the business; the calculation uses CapEx as a positive outflow.'},
+    {id:11,group:'cash',title:'Free cash flow margin',subtitle:'FY2016–2025 · (OCF − CapEx) / revenue · %',type:'line',labels:aYears,unit:'%',datasets:[series('FCF margin',annual.map(r=>r.fcf/r.revenue*100),0)],insight:'The annual FCF margin reaches 9.75% in FY2025; the separate TTM figure is 10.22%. Owner earnings of $223.03m are a different measure, using an assumed $60m maintenance CapEx deduction and $12m economic SBC cost.'},
+    {id:12,group:'cash',title:'Latest returns on capital',subtitle:'TTM to 30 Sep 2026 · assumed TTM-average capital bases · %',type:'bar',labels:['ROE','ROA','ROIC'],unit:'%',datasets:[{...series('Return', [data.ratios.roe,data.ratios.roa,data.ratios.roic]),backgroundColor:[colors[0],colors[2],colors[1]]}],insight:'ROE is 18.55%, ROA 10.17%, and ROIC 20.63% using independently assumed TTM-average equity and assets, and the stated invested-capital base. These are different claims on different capital bases; only ROIC is compared with the assumed 9.50% WACC in the report.'},
+    {id:13,group:'valuation',title:'DCF scenarios versus price',subtitle:'10-year FCFF DCF · USD per common share',type:'bar',labels:data.scenarios.map(s=>s.name),unit:'USD / share',datasets:[{...series('Intrinsic value',data.scenarios.map(s=>s.value)),backgroundColor:[colors[1],colors[0],colors[2]]}],reference:{value:data.quote.price,label:'Synthetic quote $24'},extraColumns:[{label:'Margin of safety %',values:data.scenarios.map(s=>s.mos)},{label:'Upside/downside %',values:data.scenarios.map(s=>s.upside)}],insight:'The base case is $35.60 per share, with 32.58% margin of safety and 48.32% upside against $24. Terminal value contributes 52.38% of base enterprise value, so small changes in distant assumptions matter.'},
+    {id:14,group:'valuation',title:'Price and enterprise multiples',subtitle:'Synthetic quote 04 Dec 2026 · TTM except FY2027 forward P/E · ×',type:'bar',horizontal:true,labels:['Price / FCF','Forward P/E','Price / sales','Price / book','EV / revenue'],unit:'×',datasets:[series('Multiple',[data.ratios.pFcf,data.ratios.forwardPe,data.ratios.pSales,data.ratios.pBook,data.ratios.evRevenue],2)],insight:'The assumed quote implies 11.32× TTM FCF and 9.60× assumed FY2027 earnings. A low multiple alone does not establish value; the report cross-checks the DCF against earnings power and fictional peers.'},
+    {id:15,group:'peer',title:'Comparable revenue growth',subtitle:'TTM YoY to 30 Sep 2026 · all peers fictional · %',type:'bar',labels:pNames,unit:'%',datasets:[series('Revenue growth',data.peers.map(p=>p.revenueGrowth),0)],insight:'DEMO’s synthetic 11.56% growth exceeds the three comparison assumptions of 6–10%. This is a small constructed peer set, not an observed industry distribution.'},
+    {id:16,group:'peer',title:'Peer profitability',subtitle:'TTM to 30 Sep 2026 · all peers fictional · % of revenue',type:'bar',labels:pNames,unit:'%',datasets:[series('Gross margin',data.peers.map(p=>p.grossMargin),0),series('Operating margin',data.peers.map(p=>p.operatingMargin),2),series('FCF margin',data.peers.map(p=>p.fcfMargin),1)],insight:'DEMO’s TTM gross margin is 38.37% and FCF margin 10.22%, below Peer B’s assumed 40% and 11%. A stronger growth assumption does not make DEMO best on every measure.'},
+    {id:17,group:'peer',title:'Forward earnings multiples',subtitle:'Assumed FY2027 diluted EPS · synthetic quote date 04 Dec 2026 · ×',type:'bar',labels:pNames,unit:'×',datasets:[series('Forward P/E',data.peers.map(p=>p.forwardPe),2)],reference:{value:12,label:'Peer A–C median 12×'},insight:'The selected peers’ 11×, 12×, and 14× multiples have a median of 12×. Applying 12× to DEMO’s assumed $2.50 FY2027 EPS gives a $30.00 comparison value; this is not a consensus target.'},
+    {id:18,group:'peer',title:'Liquidity and leverage',subtitle:'30 Sep 2026 · current ratio and debt / equity · ×',type:'bar',labels:pNames,unit:'×',datasets:[series('Current ratio',data.peers.map(p=>p.currentRatio),0),series('Debt / equity',data.peers.map(p=>p.debtEquity),1)],insight:'DEMO’s assumed 2.10× current ratio and 0.14× debt/equity compare favorably with this fictional group. Balance-sheet ratios do not show maturity timing or restricted cash, which the sample does not supply.'}
+  ];
+  const tableHtml = c => {
+    const columns=c.datasets.map(s=>({label:s.label,values:s.data})).concat(c.extraColumns||[]);
+    return `<details><summary>View data · chart ${c.id}</summary><div class="table-wrap"><table><caption>${esc(c.subtitle)}. All values synthetic; N/A means no observation.</caption><thead><tr><th scope="col">Period / category</th>${columns.map(s=>`<th scope="col">${esc(s.label)}</th>`).join('')}</tr></thead><tbody>${c.labels.map((label,i)=>`<tr><th scope="row">${esc(label)}</th>${columns.map(s=>`<td>${fmt(s.values[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  };
+  charts.forEach(c=>{
+    const card=document.createElement('article');card.className='chart-card';card.id='slot-'+c.id;
+    card.innerHTML=`<span class="chart-number">CHART ${String(c.id).padStart(2,'0')} / 19</span><h3 id="chart-title-${c.id}">${esc(c.title)}</h3><p class="subtitle">${esc(c.subtitle)}</p><div class="chart-container ${c.horizontal?'tall':''}"><canvas id="chart-${c.id}" role="img" aria-labelledby="chart-title-${c.id}" aria-describedby="insight-${c.id}">See the View data table below for numerical values.</canvas></div><div class="chart-insight" id="insight-${c.id}"><p>${esc(c.insight)}</p></div><div class="source">Source: <a href="sample-data.json">synthetic dataset</a> · <a href="DEMO_research_20261205.md">report interpretation</a></div>${tableHtml(c)}`;
+    document.getElementById(c.group+'-charts').append(card);
+  });
+  const street=document.createElement('article');street.className='chart-card unavailable-card';street.id='slot-19';
+  street.innerHTML='<div><span class="chart-number">CHART 19 / 19</span><h3>Street expectations</h3><p class="subtitle">Analyst low / mean / high targets and recommendation counts</p><div class="unavailable-state"><strong>N/A</strong><p>There are no real analyst forecasts for this fictional company. No numerical bars or targets have been invented.</p></div></div><div class="explanation"><p><strong>Missing evidence stays visible.</strong></p><p>The skill distinguishes a researcher’s intrinsic value from analyst price targets. The DCF values in chart 13 are scenario calculations, and the $2.50 forward EPS input is an author assumption.</p><div class="chart-insight"><p>A real research run would source dated targets, analyst counts, horizon, currency, and recommendation distribution. This sample preserves the analytical slot while explaining the gap.</p></div><div class="source">Source: <a href="DEMO_data_20261205.md">Data Quality Notes</a></div></div>';
+  document.getElementById('peer-charts').append(street);
+  const monitor=[
+    {tag:'HYPOTHETICAL · POSITIVE',title:'Service retention holds up',text:'Watch retention and repeat customer relationships. Sustained service retention would support the assumed qualification-friction narrative, which remains unverified.'},
+    {tag:'HYPOTHETICAL · NEGATIVE',title:'Maintenance needs are higher',text:'Compare realized maintenance spending with the $60m assumption. Higher required reinvestment would reduce the modeled owner earnings available to investors.'},
+    {tag:'HYPOTHETICAL · NEGATIVE',title:'The order book weakens',text:'Watch new orders, customer utilization, and margin pressure. A weakening order book could signal that the synthetic downturn scenario deserves more weight.'}
+  ];
+  document.getElementById('monitor-grid').innerHTML=monitor.map(m=>`<article class="news-card"><span class="event-tag">${esc(m.tag)}</span><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><div class="date">Scenario checkpoint · no event date<br>Source: <a href="DEMO_research_20261205.md">sample report</a></div></article>`).join('');
+  const risks=[
+    ['Industrial downturn','Medium','High','High','Track orders, revenue, and margins. The synthetic 2020 stress year illustrates cyclicality.'],
+    ['Maintenance investment understated','Medium','High','High','Validate the $60m maintenance CapEx assumption against asset condition and replacement needs.'],
+    ['Switching friction erodes','Medium','High','High','Monitor customer requalification and new suppliers; do not assume durable pricing power.'],
+    ['Terminal-value sensitivity','High','High','High','Use the report’s sensitivity range; 52.38% of base enterprise value comes from terminal value.'],
+    ['Evidence is synthetic','Certain','High','High','Replace assumptions with verified filings and source checks before making an investment judgment.']
+  ];
+  document.getElementById('risk-rows').innerHTML=risks.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="risk-level">${esc(r[3])}</span></td><td>${esc(r[4])}</td></tr>`).join('');
+  const caseText={Bear:'Flat FCFF for five years and an 11.50% WACC outweigh modest later growth. Value falls below the assumed quote.',Base:'FCFF grows 5% for five years, then 2.50%, discounted at 9.50%. The terminal assumption is a major driver.',Bull:'An 8% five-year growth assumption and 8.50% WACC produce a much higher value. This requires favorable assumptions, not stronger evidence.'};
+  document.getElementById('thesis-grid').innerHTML=data.scenarios.map(s=>`<article class="thesis-card ${s.name==='Base'?'base':''}"><h3>${esc(s.name)} case</h3><span class="value">${money(s.value)}</span><p>${esc(caseText[s.name])}</p><small>Margin of safety ${pct(s.mos)}<br>Upside/downside ${pct(s.upside)}<br>USD per common share · FCFF DCF</small></article>`).join('');
+  document.getElementById('closing-thesis').textContent='Replacement demand and qualification friction could support durable owner earnings, but the case requires evidence that the fictional assumptions cannot provide.';
+  function unavailable(message){document.getElementById('dependency-warning').hidden=false;document.getElementById('dependency-warning').textContent=message;document.querySelectorAll('.chart-card').forEach(card=>{card.classList.add('chart-unavailable');const details=card.querySelector('details');if(details)details.open=true;});}
+  if(typeof Chart==='undefined'){unavailable('The external chart library did not load. Check your internet connection and reload to see charts. The complete chart data tables are open below, and the report remains available.');return;}
+  let hasAnnotation=false; try { hasAnnotation=Boolean(Chart.registry.plugins.get('annotation')); } catch (_) { /* Continue with an explicit reference-line warning. */ }
+  if(!hasAnnotation){document.getElementById('dependency-warning').hidden=false;document.getElementById('dependency-warning').textContent='The annotation library did not load. Charts and tables are available, but reference lines are omitted. The synthetic quote is $24.00; selected-peer median forward P/E is 12×.';}
+  Chart.defaults.font.family='Prompt, system-ui, sans-serif';Chart.defaults.font.size=12;Chart.defaults.color='#526171';
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  charts.forEach(c=>{
+    const axis=(unit)=>({beginAtZero:true,title:{display:true,text:unit,color:'#526171',font:{size:11}},grid:{color:'#edf0f0'},ticks:{maxTicksLimit:6}});
+    const config={type:c.type,data:{labels:c.labels,datasets:c.datasets},options:{responsive:true,maintainAspectRatio:false,animation:reduceMotion?false:{duration:450},interaction:{mode:c.type==='doughnut'?'nearest':'index',intersect:false},plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:11,boxHeight:10,padding:15,usePointStyle:true}},tooltip:{callbacks:{label:ctx=>{let unit=ctx.dataset.yAxisID==='y1'?c.rightUnit:c.unit;let val=c.type==='doughnut'?ctx.parsed:c.horizontal?ctx.parsed.x:ctx.parsed.y;return ctx.dataset.label+': '+fmt(val)+(unit==='%'?'%':unit==='×'?'×':' '+unit);}}}},scales:{}}};
+    if(c.type==='doughnut'){delete config.options.scales;config.options.cutout='62%';}
+    else if(c.horizontal){config.options.indexAxis='y';config.options.scales={x:axis(c.unit),y:{grid:{display:false}}};}
+    else{config.options.scales={y:axis(c.unit),x:{grid:{display:false},ticks:{maxRotation:45,minRotation:0}}};if(c.rightUnit){config.options.scales.y1={...axis(c.rightUnit),position:'right',grid:{drawOnChartArea:false}};}}
+    if(c.reference&&hasAnnotation){const refAxis=c.horizontal?'x':'y';config.options.plugins.annotation={annotations:{reference:{type:'line',scaleID:refAxis,value:c.reference.value,borderColor:'#8d6840',borderDash:[6,4],borderWidth:1.5,label:{display:true,content:c.reference.label,position:'end',backgroundColor:'#fff5de',color:'#654d26',font:{size:10},padding:4}}}};}
+    try{new Chart(document.getElementById('chart-'+c.id),config);}catch(error){const card=document.getElementById('slot-'+c.id);card.classList.add('chart-unavailable');card.querySelector('details').open=true;const note=document.createElement('p');note.className='dependency-warning';note.textContent='This chart could not render. Its numerical data is available below.';card.querySelector('.chart-container').after(note);console.error('Chart '+c.id+' failed:',error);}
+  });
+})();
+</script>
+</body>
+</html>

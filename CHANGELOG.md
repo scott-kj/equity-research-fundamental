@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Documentation and sample additions on `main`; the original `v1.0.0` tag is unchanged.
+
+- Expanded the README and added a skill guide explaining the research modes, reference responsibilities, artifact handoffs, report sections, dashboard, and limits.
+- Added a linked fictional sample for Example Manufacturing (DEMO): financial data, a nine-section research report, and an HTML dashboard with 19 analytical slots.
+- Added instructions for downloading and opening the sample dashboard locally.
+
 ## 1.0.0 — 2026-12-05
 
 Initial public release of Equity Research for Codex.
